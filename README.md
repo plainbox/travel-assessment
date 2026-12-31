@@ -16,6 +16,8 @@ Hostinger deploys main automatically. [View revision history](https://github.com
 
 Use the contents panel or Previous and Next to read the 14 chapters. On phones, expand Contents. [Browse every scenario](https://assessment.habitatmalaysia.org/#scenarios) or [check the financial review](https://assessment.habitatmalaysia.org/#finance). Share a chapter by copying its address.
 
-On screens at least 720 pixels wide, the complete chapter and editable worksheet open side by side. Each pane scrolls independently. Use the left menu for chapters and the right menu for sessions. Select a case in the proposal to change worksheets without losing your place. On phones, opening a session puts its guide above the form. [Workbook only](https://assessment.habitatmalaysia.org/#focus/S20) shares the same temporary entries. Split view restores both panes. The Workbook link opens the current session.
+Choose [Combined](https://assessment.habitatmalaysia.org/#pair/proposal/S20) for the Zoom walkthrough. On screens at least 720 pixels wide, the complete chapter and editable worksheet open side by side. Each pane scrolls independently. Use the left menu for chapters and the right menu for sessions. Select a case in the proposal to change worksheets without losing your place. On phones, opening a session puts its guide above the form. [Workbook only](https://assessment.habitatmalaysia.org/#focus/S20) shares the same temporary entries. Combined restores both panes. The Workbook link opens the current session.
 
 The chapter sequence and translations are in manual.js. Session titles, examples and goals are shared with the timeline and forms.
+
+The opening chapter explains the proposed Zoom review, evidence boundaries and expected output. Artisan ERP links open fictional reference screens separately. Never use those screens to establish a finding about the existing system.

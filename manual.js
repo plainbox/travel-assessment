@@ -1,7 +1,7 @@
 // Published chapters. Numbers refer to the stable session order in plan.js.
 const chapters=[
  ['proposal','Assignment',[7,15,20]],
- ['background','Previous work',[33]],
+ ['background','Review benchmarks',[33]],
  ['purpose','Purpose and scope',[21,25,34]],
  ['systems','Current systems',[1,6,31,32]],
  ['method','Observation only',[35]],
@@ -79,3 +79,38 @@ phrases.push(
  ['Split view','পাশাপাশি দেখুন','Paparan bersebelahan'],
  ['Matched session','সংশ্লিষ্ট সেশন','Sesi sepadan']
 )
+
+const primer = {
+ combined:['Combined','সমন্বিত','Gabungan'],
+ title:['Proposed Zoom audit of the current travel system','বর্তমান ভ্রমণ ব্যবস্থার প্রস্তাবিত জুম নিরীক্ষা','Cadangan audit sistem perjalanan semasa melalui Zoom'],
+ lead:['Management has asked for a review of how the agency takes a booking, collects money, issues tickets and pays suppliers.','এজেন্সি কীভাবে বুকিং নেয়, টাকা সংগ্রহ করে, টিকিট দেয় ও সরবরাহকারীর পাওনা মেটায় তা পর্যালোচনা করতে ব্যবস্থাপনা বলেছে।','Pengurusan meminta semakan cara agensi menerima tempahan, mengutip bayaran, mengeluarkan tiket dan membayar pembekal.'],
+ goal:['Our aim is to meet travel industry standards for traceable transactions, clear responsibilities and reliable service.','আমাদের লক্ষ্য লেনদেনের ইতিহাস, স্পষ্ট দায়িত্ব ও নির্ভরযোগ্য সেবায় ভ্রমণ খাতের মান অর্জন করা।','Matlamat kami ialah memenuhi piawaian industri pelancongan bagi kebolehkesanan transaksi, tanggungjawab yang jelas dan perkhidmatan yang boleh dipercayai.'],
+ scope:['This internal review cannot certify compliance.','এই অভ্যন্তরীণ পর্যালোচনা সম্মতির সনদ দিতে পারে না।','Semakan dalaman ini tidak boleh mengesahkan pematuhan secara rasmi.'],
+ process:['How the audit will work','নিরীক্ষা যেভাবে হবে','Cara audit dijalankan'],
+ before:['Before each Zoom call, the operations lead sends one written task to an authorised operator.','প্রতি জুম কলের আগে পরিচালনা প্রধান অনুমোদিত কর্মীকে একটি লিখিত কাজ পাঠাবেন।','Sebelum setiap panggilan Zoom, ketua operasi menghantar satu tugasan bertulis kepada pengendali yang diberi kuasa.'],
+ during:['The operator shares the screen from their office while the reviewer observes remotely without a login, system access or remote control.','কর্মী অফিস থেকে পর্দা দেখাবেন এবং পর্যালোচক লগইন, সিস্টেমে প্রবেশ বা দূরনিয়ন্ত্রণ ছাড়া দূর থেকে দেখবেন।','Pengendali berkongsi skrin dari pejabat sementara penyemak memerhati dari jauh tanpa log masuk, akses sistem atau kawalan jauh.'],
+ safe:['Use a safe example and make no changes to live bookings or payments.','নিরাপদ উদাহরণ ব্যবহার করুন এবং আসল বুকিং বা পেমেন্টে কোনো পরিবর্তন করবেন না।','Gunakan contoh yang selamat dan jangan ubah tempahan atau bayaran sebenar.'],
+ record:['Record only with approval and participant agreement, and keep recordings in restricted company storage.','অনুমোদন ও অংশগ্রহণকারীদের সম্মতি পেলে তবেই রেকর্ড করুন এবং কোম্পানির সীমিত প্রবেশাধিকারযুক্ত স্থানে রাখুন।','Rakam hanya dengan kelulusan dan persetujuan peserta, kemudian simpan rakaman dalam storan syarikat yang terhad.'],
+ gap:['If a task happens outside the website or cannot be shown, document the manual steps or the unanswered question.','সাইটের বাইরে কাজ হলে বা দেখানো না গেলে হাতে করা ধাপ অথবা অমীমাংসিত প্রশ্ন লিখুন।','Jika tugas dibuat di luar laman atau tidak dapat ditunjukkan, catat langkah manual atau soalan yang belum terjawab.'],
+ final:['Management will receive weekly findings and a final list of gaps, suggested changes, responsible roles and checks for completion.','ব্যবস্থাপনা প্রতি সপ্তাহে ফলাফল এবং শেষে ঘাটতি, প্রস্তাবিত পরিবর্তন, দায়িত্ব ও যাচাইয়ের তালিকা পাবে।','Pengurusan akan menerima dapatan mingguan serta senarai akhir jurang, cadangan perubahan, peranan bertanggungjawab dan semakan penyelesaian.'],
+ start:['How to use this guide','নির্দেশিকা ব্যবহারের নিয়ম','Cara menggunakan panduan ini'],
+ view:['Read the proposal, choose a date on the timeline or open a worksheet to practise.','প্রস্তাব পড়ুন, সময়সূচিতে তারিখ বাছুন অথবা অনুশীলনের জন্য কার্যপত্র খুলুন।','Baca cadangan, pilih tarikh pada garis masa atau buka lembaran kerja untuk latihan.'],
+ together:['Choose Combined to keep the proposal beside the matching worksheet during a demonstration.','প্রদর্শনের সময় প্রস্তাব ও সংশ্লিষ্ট কার্যপত্র পাশাপাশি রাখতে সমন্বিত বাছুন।','Pilih Gabungan untuk melihat cadangan bersebelahan lembaran kerja yang sepadan semasa demonstrasi.'],
+ warning:['Use fictional entries only on this public site and keep actual audit notes in an approved private record.','এই উন্মুক্ত সাইটে শুধু কাল্পনিক তথ্য দিন ও আসল নিরীক্ষার নোট অনুমোদিত ব্যক্তিগত নথিতে রাখুন।','Gunakan data rekaan sahaja di laman awam ini dan simpan nota audit sebenar dalam rekod sulit yang diluluskan.'],
+ standards:['Review benchmarks','পর্যালোচনার মানদণ্ড','Penanda aras semakan'],
+ bench:['Compare each demonstration with the agreed success criteria and the relevant supplier terms or internal procedure.','প্রতিটি প্রদর্শন সম্মত মাপকাঠি ও সংশ্লিষ্ট সরবরাহকারীর শর্ত বা অভ্যন্তরীণ প্রক্রিয়ার সঙ্গে মেলান।','Bandingkan setiap demonstrasi dengan kriteria kejayaan yang dipersetujui serta syarat pembekal atau prosedur dalaman yang berkaitan.'],
+ decide:['Ask Finance to verify amounts independently and record any remaining uncertainty before recommending a change.','পরিবর্তন প্রস্তাবের আগে হিসাব বিভাগকে স্বতন্ত্রভাবে অঙ্ক যাচাই করতে বলুন ও বাকি অনিশ্চয়তা লিখুন।','Minta kewangan mengesahkan amaun secara bebas dan catat ketidakpastian sebelum mencadangkan perubahan.'],
+ example:['Possible improvement in Artisan ERP','আর্টিসান ইআরপিতে সম্ভাব্য উন্নতি','Cadangan penambahbaikan dalam Artisan ERP'],
+ demo:['Fictional example · Opens separately','কাল্পনিক উদাহরণ · আলাদা খুলবে','Contoh rekaan · Dibuka berasingan'],
+ replay:['Replay a sample sale from the accepted quote to the ticket and payment evidence.','গৃহীত দর থেকে টিকিট ও পেমেন্টের প্রমাণ পর্যন্ত একটি নমুনা বিক্রি দেখুন।','Ikuti simulasi jualan daripada sebut harga yang diterima hingga tiket dan bukti bayaran.'],
+ audit:['Check when a message or calendar update was sent and whether it reached the intended recipient.','বার্তা বা ক্যালেন্ডারের পরিবর্তন কখন পাঠানো হয়েছে এবং প্রাপক পেয়েছেন কি না দেখুন।','Semak masa mesej atau kemas kini kalendar dihantar dan sama ada penerima mendapatnya.'],
+ pnr:['Compare the itinerary with the reservation before confirming what each passenger should receive.','প্রতিটি যাত্রীর পাওনা নিশ্চিত করার আগে বুকিংয়ের সঙ্গে সূচি মেলান।','Bandingkan jadual perjalanan dengan tempahan sebelum mengesahkan apa yang patut diterima setiap penumpang.'],
+ calendar:['Put changes to departure times and transfers on the same trip calendar.','একই ভ্রমণ ক্যালেন্ডারে যাত্রার সময় ও যাতায়াতের পরিবর্তন রাখুন।','Paparkan perubahan waktu berlepas dan pengangkutan dalam kalendar perjalanan yang sama.'],
+ money:['Compare the amount collected with the charges and supporting entries for one booking.','একটি বুকিংয়ের আদায় করা অর্থের সঙ্গে খরচ ও সংশ্লিষ্ট নথি মেলান।','Bandingkan kutipan dengan caj dan catatan sokongan bagi satu tempahan.'],
+ guide:['Review how the sample separates booking, payment and delivery evidence before agreeing on changes.','পরিবর্তনে সম্মতির আগে নমুনায় বুকিং, পেমেন্ট ও নথি পৌঁছানোর প্রমাণ কীভাবে আলাদা রাখা হয় দেখুন।','Semak cara contoh membezakan bukti tempahan, bayaran dan penghantaran sebelum bersetuju dengan perubahan.'],
+ logs:['Message and calendar log','বার্তা ও ক্যালেন্ডার ইতিহাস','Log mesej dan kalendar'],
+ trip:['Passenger itinerary','যাত্রীর ভ্রমণসূচি','Jadual penumpang'],
+ ledger:['Booking accounts','বুকিংয়ের হিসাব','Akaun tempahan'],
+ reference:['Evidence guide','প্রমাণ নির্দেশিকা','Panduan bukti']
+}
+phrases.push(...Object.values(primer))

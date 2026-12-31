@@ -179,3 +179,20 @@ main:has(.desk){height:100%;padding-block:6px 0;min-height:0}
  .desk .slot b{grid-column:2;grid-row:2}
  body:has(.desk) footer{font-size:11px}
 }
+nav a[aria-current=page]{color:#fff;background:#275a50;border-radius:5px}
+.example{margin:18px 0;padding:14px 16px;background:#edf6f2;border-left:3px solid #33816d;border-radius:0 8px 8px 0}
+.example p{margin:5px 0;font-size:15px}
+.example>span{display:block;font-size:12px;color:#48645e;margin-top:4px}
+.sheet .example{margin:10px 0;padding-block:9px}
+.sheet .example p{font-size:14px}
+main>.chooser{display:block;max-width:950px;margin:12px auto}
+@media(max-width:970px){nav strong{display:none}}
+@media(max-width:719px){
+ body:has(.desk){height:auto;display:block}
+ .desk{display:flex;flex-direction:column;height:auto}
+ .desk .bar:first-child{order:-2}
+ .desk .paper{order:-1;max-height:47dvh;margin-bottom:10px}
+ .desk .sheet{overflow:visible}
+ .desk .bar{position:static}
+ .desk .bar:nth-child(2){position:sticky;top:0;z-index:2}
+}

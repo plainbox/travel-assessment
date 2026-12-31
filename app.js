@@ -3,11 +3,36 @@ const drafts=new Map()
 const date=s=>new Date(s.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short',timeZone:'UTC'})
 const week=i=>Math.floor(i/6)
 const link=s=>`<a class="slot" href="#${s.id}"><small>${s.id}</small><span>${date(s)}</span><b>${s.title}${s.id==='S30'?' · Reschedule':''}</b>→</a>`
+const phrase=k=>primer[k][0]
+const say=(...keys)=>'<p>'+keys.map(phrase).join(' ')+'</p>'
+const sample='DEMO-OTA-202604-01'
+const examples={
+ replay:['command/case/'+sample+'/0','Booking replay'],
+ pnr:['command/pnr/'+sample,phrase('trip')],
+ audit:['command/audit',phrase('logs')],
+ calendar:['travel/calendar/'+sample,'Travel calendar'],
+ money:['travel/accounting/'+sample,phrase('ledger')],
+ guide:['command/guide',phrase('reference')]
+}
+const chapterExamples=['replay','guide','money','audit','audit','audit','pnr','guide','money','calendar','replay','calendar','audit','guide']
+const sessionExamples='guide audit pnr audit audit money replay replay guide replay calendar calendar pnr replay pnr replay audit calendar money money money money money money replay calendar money replay audit calendar guide audit replay money audit guide'.split(' ')
+function example(key){
+ const [path,label]=examples[key]
+ return `<div class="example"><small>${phrase('example')}</small>${say(key)}<a href="https://maaishaerp.habitatmalaysia.org/#/${path}" target="_blank" rel="noopener noreferrer"><b>${label}</b> ↗</a><span>${phrase('demo')}</span></div>`
+}
 function proposal(){
  return `<small>Management proposal / Draft</small>
- <h1>Can another agent trace a paid booking?</h1>
+ <h1>${phrase('title')}</h1>
+ ${say('lead','goal','scope')}
+ <h2>${phrase('start')}</h2>${say('view','together')}
+ <div class="row"><a class="go" href="#pair/proposal/S20">Combined</a><a href="#timeline">Explore the six weeks →</a></div>
+ <h2>${phrase('process')}</h2>
+ <small>Provisional / 4 Jan – 13 Feb 2027</small><p>Monday–Saturday · 10–11 am Malaysia time.</p>
+ ${say('before','during','safe')}${paras(15)}${say('record','gap')}${say('final')}
+ <div class="gold">${phrase('warning')}</div>
+ <h2>Can another agent trace a paid booking?</h2>
  <p class="lead">A family buys a holiday through a partner. A relative pays by QR. Three tickets arrive for four travellers. Can a colleague identify the missing ticket, confirm the payment and tell the family what happens next?</p>
- <div class="row"><a class="go" href="#S20">Try a payment case</a><a href="#timeline">Explore the six weeks →</a></div><p>${copy[2][0]}</p>
+ <div class="row"><a class="go" href="#S20">Try a payment case</a></div>
  <section><h2>Decision requested</h2>Approve 36 one-hour demonstrations. Assign an operations lead, a Finance reviewer and a custodian for any approved recordings. Agree on retention and who can review the evidence. No purchase or system change is requested.</section>
  <h2>Follow the booking</h2><div class="grid">${[
  ['01 · Offer','An employee builds a Langkawi package. Follow its costs, approval and the terms a partner can sell.','S07'],
@@ -52,27 +77,23 @@ function contents(current,active){
 let lastWeek=0
 function cases(){
  return paras(21)+weeks.map((w,j)=>`<details class="cases" ${j===lastWeek?'open':''}><summary><small>Week 0${j+1}</small>　<b>${w}</b></summary>
- ${sessions.slice(6*j,6*j+6).map(s=>`<section><small>${s.id}</small><h2>${s.title}</h2>${story(s)}<a class="go" href="#${s.id}">Open ${s.id} →</a></section>`).join('')}</details>`).join('')
+ ${sessions.slice(6*j,6*j+6).map(s=>`<section><small>${s.id}</small><h2>${s.title}</h2>${story(s)}${example(sessionExamples[sessions.indexOf(s)])}<a class="go" href="#${s.id}">Open ${s.id} →</a></section>`).join('')}</details>`).join('')
 }
 function chapter(j){
  const [slug,title,ids]=chapters[j]
  const body={
-  proposal:proposal,background:()=>paras(4,5,6),purpose:()=>paras(8,9,10),systems:()=>paras(12,13,14),
-  method:()=>observation+paras(15),roles:()=>paras(17,18,19),scenarios:cases,
+  proposal:proposal,background:()=>say("goal","bench")+say("decide","scope")+paras(6),purpose:()=>paras(8,9,10),systems:()=>paras(12,13,14),
+  method:()=>say("before","during")+observation+paras(15),roles:()=>paras(17,18,19),scenarios:cases,
   criteria:()=>paras(22,23)+'<ol>'+criteria.map((c,k)=>`<li><p>${c}</p>${mapped.map((x,i)=>x===k+1?`<a class="ref" href="#${sessions[i].id}">${sessions[i].id}</a>`:'').join('')}</li>`).join('')+'</ol>',
   finance:()=>paras(25,26,27,28,29),continuity:()=>paras(31,32,33),
-  prototype:()=>paras(35,36,37)+'<div class="row"><a href="https://maaishaerp.habitatmalaysia.org/#/command" target="_blank" rel="noopener">Booking replay</a> ↗ <a href="https://maaishaerp.habitatmalaysia.org/#/travel/calendar" target="_blank" rel="noopener">Travel calendar</a> ↗</div>',
+  prototype:()=>paras(35,36,37)+example('pnr')+example('calendar'),
   timeline,deliverables:()=>reporting+paras(41),approval:()=>paras(43,44,45)
  }[slug]()
  const pager=`<div class="pager">${[j-1,j+1].map(k=>chapters[k]?`<a href="#${chapters[k][0]}"><small>${k<j?'Previous':'Next'}</small><b>${chapters[k][1]}</b></a>`:'<div></div>').join('')}</div>`
- return `<div class="reading">${contents(slug)}<article><div class="folio"><small>Proposal</small><em>${pad(j+1)} / 14</em></div>${j===0||slug==='timeline'?'':'<h1>'+title+'</h1>'}${body}${slug==='proposal'?'':related(ids)}${pager}</article></div>`
+ return `<div class="reading">${contents(slug)}<article><div class="folio"><small>Proposal</small><em>${pad(j+1)} / 14</em></div>${j===0||slug==='timeline'?'':'<h1>'+title+'</h1>'}${body}${example(chapterExamples[j])}${slug==='proposal'?'':related(ids)}${pager}</article></div>`
 }
-function workspace(s,i,solo){
- const w=week(i),subject=chapters[homeChapter[i]][0]
- const context=`<div class="context"><small>Session guide</small><h2>${s.title}</h2>${story(s)}
- <h3>Why this matters</h3><p>${criteria[mapped[i]-1]}</p><a href="#${subject}">${chapters.find(c=>c[0]===subject)[1]}</a>
- <h3>${weeks[w]}</h3>${sessions.slice(w*6,w*6+6).map(x=>`<a class="jump" href="#${x.id}" ${x===s?'aria-current="page"':''}><em>${x.id}</em><b>${x.title}</b></a>`).join('')}</div>`
- return `<div class="tools"><a href="#${subject}">Proposal</a><a href="#scenarios">All scenarios</a><a href="#timeline">Timeline</a><a href="#${solo?'':'focus/'}${s.id}">${solo?'Show guide':'Workbook only'}</a></div><div class="${solo?'solo':'split'}">${solo?'':context}<div class="sheet">${workbook(s,i,solo)}</div></div>`
+function workspace(s,i){
+ return `<div class="tools"><a href="#proposal">Proposal</a><a href="#scenarios">All scenarios</a><a href="#timeline">Timeline</a><a href="#${s.id}">Combined</a></div><div class="solo"><div class="sheet">${workbook(s,i,true)}</div></div>`
 }
 const homeChapter=[3,5,5,5,5,3,6,6,5,6,6,6,6,6,6,6,6,6,8,8,8,8,8,8,8,9,9,9,5,9,9,3,10,8,4,13]
 const matches=(j,i)=>!chapters[j][2].length||chapters[j][2].includes(i+1)
@@ -87,7 +108,7 @@ function routeFor(route,desktop){
  let j=chapters.findIndex(c=>c[0]===slug)
  if(j<0)j=i<0?0:homeChapter[i]
  if(i<0||!matches(j,i))i=remembered.get(j)??defaultSession(j)
- return {j,i,mode:solo?'solo':read?'read':desktop?'pair':paired||first===sessions[i].id?'compact':'read'}
+ return {j,i,mode:solo?'solo':paired||first===sessions[i].id?'pair':'read'}
 }
 function sessionTarget(j,i){return pairLink(matches(j,i)?j:homeChapter[i],i)}
 function picker(key,label,rows,selected){
@@ -95,16 +116,20 @@ function picker(key,label,rows,selected){
 }
 function pairedView(j,i){
  const s=sessions[i],slug=chapters[j][0]
- const chapterMenu=picker('chapterMenu','Proposal',chapters.map(([key,label],k)=>['#'+key,pad(k+1)+' · '+label]),j)
+ const chapterMenu=picker('chapterMenu','Proposal',chapters.map(([key,label],k)=>[pairLink(k,remembered.get(k)??defaultSession(k)),pad(k+1)+' · '+label]),j)
  const sessionMenu=picker('sessionMenu','Workbook',sessions.map((x,k)=>[sessionTarget(j,k),x.id+' · '+x.title]),i)
  const article=chapter(j).split('<article>')[1].split('</article>')[0]
+  .replace(/href="#([a-z]+)"/g,(_,key)=>{
+    const k=chapters.findIndex(c=>c[0]===key)
+    return 'href="'+pairLink(k,remembered.get(k)??defaultSession(k))+'"'
+  })
   .replace(/href="#(S\d\d)"/g,(_,id)=>`href="${sessionTarget(j,Number(id.slice(1))-1)}" ${id===s.id?'aria-current="true"':''}`)
  const selected=`<details class="matched"><summary><span>${s.title}</span></summary><small>Matched session</small><b>${s.id}</b>${story(s)}<small>Why this matters</small><p>${criteria[mapped[i]-1]}</p></details>`
  const sheet=workbook(s,i,false).replace(/href="#S(\d\d)"/g,(_,num)=>`href="${sessionTarget(j,Number(num)-1)}"`)
  return `<div class="desk"><div class="bar">${chapterMenu}<a href="#read/${slug}/${s.id}">Proposal only</a></div>
  <div class="bar">${sessionMenu}<a href="#focus/${s.id}/${slug}">Workbook only</a></div>
  <div class="paper"><article>${article}</article></div>
- <div class="sheet">${sheet.replace('<section>',selected+'<section>')}</div></div>`
+ <div class="sheet">${sheet.replace('<section>',selected+example(sessionExamples[i])+'<section>')}</div></div>`
 }
 let previous
 function render(){
@@ -118,11 +143,11 @@ function render(){
  const sheetOffset=paired&&previous?.mode==='pair'&&previous.i===i?main.querySelector('.sheet').scrollTop:0
  lastWeek=week(i)
  remembered.set(j,i)
- main.innerHTML=paired?pairedView(j,i):mode==='read'?chapter(j):workspace(s,i,mode==='solo')
+ main.innerHTML=paired?pairedView(j,i):mode==='read'?chapter(j):workspace(s,i)
  if(mode!=='read'){
   const draft=drafts.get(id)||new Map()
   drafts.set(id,draft)
-  document.querySelector('nav a:last-of-type').href=paired?'#focus/'+id+'/'+slug:'#'+id
+
   for(const el of main.querySelectorAll('.sheet input,.sheet select,.sheet textarea')){
    if(draft.has(el.id))el.value=draft.get(el.id)
    el.oninput=()=>draft.set(el.id,el.value)
@@ -134,19 +159,30 @@ function render(){
   if(toc){
    toc.open=wide.matches
    toc.querySelector('a:last-child').href=pairLink(j,i)
-   if(wide.matches){
-    main.querySelector('.folio').insertAdjacentHTML('beforeend',`<a href="${pairLink(j,i)}">Split view</a>`)
+   {
+    main.querySelector('.folio').insertAdjacentHTML('beforeend',`<a href="${pairLink(j,i)}">Combined</a>`)
     for(const a of main.querySelectorAll('a[href^="#S"]'))a.href=sessionTarget(j,Number(a.hash.slice(2))-1)
     for(const a of main.querySelectorAll('.links a:not(:last-child),.pager a'))a.href='#read/'+a.hash.slice(1)
    }
   }
-  if(mode==='solo'||mode==='compact'){
+  if(mode==='solo'){
    const back=main.querySelector('.tools a')
-   back.href=wide.matches?pairLink(j,i):'#read/'+slug+'/'+id
-   if(wide.matches)back.textContent='Split view'
-   if(mode==='solo')main.querySelector('.tools a:last-child').href=pairLink(j,i)
+   back.href='#read/'+slug+'/'+id
+   back.textContent='Proposal'
+   const restore=main.querySelector('.tools a:last-child')
+   restore.href=pairLink(j,i)
+   restore.textContent='Combined'
+   main.querySelector('.tools').insertAdjacentHTML('afterend',picker('sessionMenu','Workbook',sessions.map((x,k)=>['#focus/'+x.id+'/'+chapters[homeChapter[k]][0],x.id+' · '+x.title]),i))
+   main.querySelector('#sessionMenu').onchange=e=>location.hash=e.target.value
   }
-  document.querySelectorAll('nav a').forEach((a,k)=>a.classList.toggle('active',k===(mode==='solo'||mode==='compact'?2:slug==='timeline'?1:0)))
+  const active=paired?3:mode==='solo'?2:slug==='timeline'?1:0
+  const targets=['#proposal','#timeline','#focus/'+id+'/'+slug,pairLink(j,i)]
+  document.querySelectorAll('nav a').forEach((a,k)=>{
+   a.href=targets[k]
+   a.classList.toggle('active',k===active)
+   if(k===active)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+  })
   localize(main)
   if(paired){
    const paper=main.querySelector('.paper')

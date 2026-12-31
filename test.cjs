@@ -35,7 +35,7 @@ const cases=go('scenarios')
 for(let i=1;i<=36;i++){
  const id='S'+String(i).padStart(2,'0')
  assert.ok(cases.includes('href="#'+id+'"'))
- assert.match(go(id),/class="context"/)
+ assert.match(go(id),/class="desk"/)
  assert.match(go('focus/'+id),/class="solo"/)
  assert.doesNotMatch(main.innerHTML,/undefined/)
 }
@@ -52,7 +52,7 @@ assert.match(sampleHints[0].placeholder,/butang/)
 ctx.wide={matches:true}
 main.querySelector=k=>k===".sheet"?{scrollTop:0}:null
 for(const slug of routes){
- const html=go(slug)
+ const html=go('pair/'+slug)
  assert.match(html,/class="desk"/)
  assert.match(html,/class="paper"/)
  assert.match(html,/class="sheet"/)
@@ -67,3 +67,13 @@ go('pair/finance/S20');assert.equal(fields[0].value,'demo')
 assert.ok(!go('read/finance/S20').includes('class="desk"'))
 assert.ok(go('focus/S20/finance').includes('class="solo"'))
 console.log('Widescreen navigation, linked worksheets and single-pane modes passed')
+assert.match(go('proposal'),/Proposed Zoom audit/)
+assert.doesNotMatch(go('proposal'),/class="desk"/)
+assert.doesNotMatch(go('timeline'),/class="sheet"/)
+for(const slug of routes){
+ const combined=go('pair/'+slug)
+ assert.match(combined,/class="example"/)
+ for(const a of combined.match(/<a href="https:[^>]+>/g))assert.match(a,/target="_blank" rel="noopener noreferrer"/)
+}
+assert.equal(vm.runInContext('sessionExamples.length',ctx),36)
+console.log('Four views and external demonstration links passed')

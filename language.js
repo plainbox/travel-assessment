@@ -14,6 +14,10 @@ for(const s of sessions){
  add('Week 0'+w,'সপ্তাহ 0'+w,'Minggu 0'+w)
  add('Workbook / Week '+w+'　 /　 '+s.id,'কার্যপুস্তিকা / সপ্তাহ '+w+' / '+s.id,'Buku kerja / Minggu '+w+' / '+s.id)
 }
+// Numbered menu captions keep the same IDs in every language.
+for(const [id,title] of [...chapters.map((c,k)=>[String(k+1).padStart(2,'0'),c[1]]),...sessions.map(s=>[s.id,s.title])]){
+ add(...dict.get(title).map(t=>id+' · '+t))
+}
 const tip=document.getElementById('tip')
 function hideTip(){tip.hidden=true}
 function showTip(el,y){
@@ -99,8 +103,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()})
 window.addEventListener('scroll',hideTip,{passive:true})
 window.addEventListener('resize',hideTip)
 
-// Numbered menu captions keep the same IDs in every language.
-for(const [id,title] of [...chapters.map((c,k)=>[String(k+1).padStart(2,'0'),c[1]]),...sessions.map(s=>[s.id,s.title])]){
- add(...dict.get(title).map(t=>id+' · '+t))
-}
 document.addEventListener('scroll',hideTip,true)
