@@ -8,7 +8,7 @@ const chapters=[
  ['roles','Roles and permissions',[2,3,4,5,9,29]],
  ['scenarios','Booking scenarios',[]],
  ['criteria','15 success criteria',[]],
- ['finance','Financial reconciliation',[19,20,21,22,23,24,34]],
+ ['finance','Financial reconciliation',[19,20,21,22,23,24,25,34]],
  ['continuity','Service continuity',[26,27,28,29,30,31,32]],
  ['prototype','Artisan demonstration',[14,15,16,17,25,33]],
  ['timeline','Session timeline',[]],
@@ -73,3 +73,9 @@ All scenarios|সব ঘটনা|Semua senario
 Open workbook|কার্যপুস্তিকা খুলুন|Buka buku kerja
 `.trim().split('\n').map(row=>row.split('|'))
 phrases.push(...copy)
+
+phrases.push(
+ ['Proposal only','শুধু প্রস্তাব','Cadangan sahaja'],
+ ['Split view','পাশাপাশি দেখুন','Paparan bersebelahan'],
+ ['Matched session','সংশ্লিষ্ট সেশন','Sesi sepadan']
+)

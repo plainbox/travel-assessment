@@ -68,42 +68,111 @@ function chapter(j){
  return `<div class="reading">${contents(slug)}<article><div class="folio"><small>Proposal</small><em>${pad(j+1)} / 14</em></div>${j===0||slug==='timeline'?'':'<h1>'+title+'</h1>'}${body}${slug==='proposal'?'':related(ids)}${pager}</article></div>`
 }
 function workspace(s,i,solo){
- const w=week(i),subject=chapters[[3,5,5,5,5,3,6,6,5,6,6,6,6,6,6,6,6,6,8,8,8,8,8,8,8,9,9,9,5,9,9,3,10,8,4,13][i]][0]
+ const w=week(i),subject=chapters[homeChapter[i]][0]
  const context=`<div class="context"><small>Session guide</small><h2>${s.title}</h2>${story(s)}
  <h3>Why this matters</h3><p>${criteria[mapped[i]-1]}</p><a href="#${subject}">${chapters.find(c=>c[0]===subject)[1]}</a>
  <h3>${weeks[w]}</h3>${sessions.slice(w*6,w*6+6).map(x=>`<a class="jump" href="#${x.id}" ${x===s?'aria-current="page"':''}><em>${x.id}</em><b>${x.title}</b></a>`).join('')}</div>`
  return `<div class="tools"><a href="#${subject}">Proposal</a><a href="#scenarios">All scenarios</a><a href="#timeline">Timeline</a><a href="#${solo?'':'focus/'}${s.id}">${solo?'Show guide':'Workbook only'}</a></div><div class="${solo?'solo':'split'}">${solo?'':context}<div class="sheet">${workbook(s,i,solo)}</div></div>`
 }
+const homeChapter=[3,5,5,5,5,3,6,6,5,6,6,6,6,6,6,6,6,6,8,8,8,8,8,8,8,9,9,9,5,9,9,3,10,8,4,13]
+const matches=(j,i)=>!chapters[j][2].length||chapters[j][2].includes(i+1)
+const pairLink=(j,i)=>'#pair/'+chapters[j][0]+'/'+sessions[i].id
+const defaultSession=j=>j===0?19:(chapters[j][2][0]||1)-1
+const remembered=new Map()
+function routeFor(route,desktop){
+ const [first,second,third]=route.split('/')
+ const paired=first==='pair',solo=first==='focus',read=first==='read'
+ const slug=solo?third:paired||read?second:first
+ let i=sessions.findIndex(s=>s.id===(paired||read?third:solo?second:first))
+ let j=chapters.findIndex(c=>c[0]===slug)
+ if(j<0)j=i<0?0:homeChapter[i]
+ if(i<0||!matches(j,i))i=remembered.get(j)??defaultSession(j)
+ return {j,i,mode:solo?'solo':read?'read':desktop?'pair':paired||first===sessions[i].id?'compact':'read'}
+}
+function sessionTarget(j,i){return pairLink(matches(j,i)?j:homeChapter[i],i)}
+function picker(key,label,rows,selected){
+ return `<label class="chooser"><small>${label}</small><select id="${key}">${rows.map(([value,text],k)=>`<option value="${value}" ${k===selected?'selected':''}>${text}</option>`).join('')}</select></label>`
+}
+function pairedView(j,i){
+ const s=sessions[i],slug=chapters[j][0]
+ const chapterMenu=picker('chapterMenu','Proposal',chapters.map(([key,label],k)=>['#'+key,pad(k+1)+' · '+label]),j)
+ const sessionMenu=picker('sessionMenu','Workbook',sessions.map((x,k)=>[sessionTarget(j,k),x.id+' · '+x.title]),i)
+ const article=chapter(j).split('<article>')[1].split('</article>')[0]
+  .replace(/href="#(S\d\d)"/g,(_,id)=>`href="${sessionTarget(j,Number(id.slice(1))-1)}" ${id===s.id?'aria-current="true"':''}`)
+ const selected=`<details class="matched"><summary><span>${s.title}</span></summary><small>Matched session</small><b>${s.id}</b>${story(s)}<small>Why this matters</small><p>${criteria[mapped[i]-1]}</p></details>`
+ const sheet=workbook(s,i,false).replace(/href="#S(\d\d)"/g,(_,num)=>`href="${sessionTarget(j,Number(num)-1)}"`)
+ return `<div class="desk"><div class="bar">${chapterMenu}<a href="#read/${slug}/${s.id}">Proposal only</a></div>
+ <div class="bar">${sessionMenu}<a href="#focus/${s.id}/${slug}">Workbook only</a></div>
+ <div class="paper"><article>${article}</article></div>
+ <div class="sheet">${sheet.replace('<section>',selected+'<section>')}</div></div>`
+}
+let previous
 function render(){
- const route=location.hash.slice(1),solo=route.startsWith('focus/'),id=solo?route.slice(6):route
- const i=sessions.findIndex(s=>s.id===id)
- const j=Math.max(0,chapters.findIndex(c=>c[0]===id))
- main.innerHTML=i>=0?workspace(sessions[i],i,solo):chapter(j)
- const draft=drafts.get(id)||new Map()
- if(i>=0){
-  lastWeek=week(i)
+ const {j,i,mode}=routeFor(location.hash.slice(1),typeof wide!=='undefined'&&wide.matches)
+ const s=sessions[i],id=s.id,slug=chapters[j][0],paired=mode==='pair'
+ const oldPaper=main.querySelector?.('.paper')
+ const keep=paired&&previous?.mode==='pair'&&previous.j===j&&oldPaper
+ const wasExpanded=main.querySelector?.('.matched')?.open
+ const offset=keep?oldPaper.scrollTop:0
+ const opened=keep?[...oldPaper.querySelectorAll('.cases')].map(d=>d.open):[]
+ const sheetOffset=paired&&previous?.mode==='pair'&&previous.i===i?main.querySelector('.sheet').scrollTop:0
+ lastWeek=week(i)
+ remembered.set(j,i)
+ main.innerHTML=paired?pairedView(j,i):mode==='read'?chapter(j):workspace(s,i,mode==='solo')
+ if(mode!=='read'){
+  const draft=drafts.get(id)||new Map()
   drafts.set(id,draft)
-  document.querySelector('nav a:last-of-type').href='#'+id
-  for(const el of main.querySelectorAll('input,select,textarea')){
+  document.querySelector('nav a:last-of-type').href=paired?'#focus/'+id+'/'+slug:'#'+id
+  for(const el of main.querySelectorAll('.sheet input,.sheet select,.sheet textarea')){
    if(draft.has(el.id))el.value=draft.get(el.id)
    el.oninput=()=>draft.set(el.id,el.value)
   }
-  if(['revised','newTime','agreed','reason'].some(k=>draft.has(k)))main.querySelector('details').open=true
+  if(['revised','newTime','agreed','reason'].some(k=>draft.has(k)))main.querySelector('.sheet section details').open=true
  }
- if(typeof localize==="function"){
+ if(typeof localize==='function'){
   const toc=main.querySelector('.toc')
   if(toc){
    toc.open=wide.matches
-   toc.querySelector('a:last-child').href=document.querySelector('nav a:last-of-type').getAttribute('href')
+   toc.querySelector('a:last-child').href=pairLink(j,i)
+   if(wide.matches){
+    main.querySelector('.folio').insertAdjacentHTML('beforeend',`<a href="${pairLink(j,i)}">Split view</a>`)
+    for(const a of main.querySelectorAll('a[href^="#S"]'))a.href=sessionTarget(j,Number(a.hash.slice(2))-1)
+    for(const a of main.querySelectorAll('.links a:not(:last-child),.pager a'))a.href='#read/'+a.hash.slice(1)
+   }
   }
-  document.querySelectorAll('nav a').forEach((a,k)=>a.classList.toggle('active',k===(i>=0?2:id==='timeline'?1:0)))
+  if(mode==='solo'||mode==='compact'){
+   const back=main.querySelector('.tools a')
+   back.href=wide.matches?pairLink(j,i):'#read/'+slug+'/'+id
+   if(wide.matches)back.textContent='Split view'
+   if(mode==='solo')main.querySelector('.tools a:last-child').href=pairLink(j,i)
+  }
+  document.querySelectorAll('nav a').forEach((a,k)=>a.classList.toggle('active',k===(mode==='solo'||mode==='compact'?2:slug==='timeline'?1:0)))
   localize(main)
+  if(paired){
+   const paper=main.querySelector('.paper')
+   const sheet=main.querySelector('.sheet')
+   for(const menu of main.querySelectorAll('.chooser select'))menu.onchange=()=>{location.hash=menu.value}
+   if(previous?.i===i&&previous.mode==='pair')sheet.querySelector('.matched').open=wasExpanded
+   if(keep)paper.querySelectorAll('.cases').forEach((d,k)=>d.open=opened[k])
+   paper.scrollTop=offset
+   sheet.scrollTop=sheetOffset
+   const target=paper.querySelector('[aria-current=true]')
+   if(target)target.closest('.cases section,li,.grid section')?.classList.add('chosen')
+   if(target&&['scenarios','timeline','criteria'].includes(slug)){
+    const group=target.closest('details')
+    if(group)group.open=true
+    const item=target.closest('.cases section,li')||target
+    const box=item.getBoundingClientRect(),frame=paper.getBoundingClientRect()
+    if(box.top<frame.top||box.bottom>frame.bottom)paper.scrollTop+=box.top-frame.top-24
+   }
+  }
  }
+ previous={mode,j,i}
  window.scrollTo(0,0)
 }
 if(typeof matchMedia==='function'){
  var wide=matchMedia('(min-width: 720px)')
- wide.addEventListener('change',()=>{const toc=main.querySelector('.toc');if(toc)toc.open=wide.matches})
+ wide.addEventListener('change',render)
 }
 window.addEventListener('hashchange',render)
 render()

@@ -136,3 +136,46 @@ footer{padding-block:28px}
  .sheet label{flex-basis:145px}
  .sheet h2{font-size:18px}
 }
+
+/* Paired reading desk: the two menus stay aligned while each pane scrolls. */
+body:has(.desk){height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+body:has(.desk) :is(nav,aside,main,footer){max-width:1920px;width:100%;box-sizing:border-box;padding-inline:2vw}
+body:has(.desk) nav{padding-block:9px}
+body:has(.desk) aside{padding-top:5px;font-size:12px}
+body:has(.desk) footer{padding-block:6px;font-size:12px}
+main:has(.desk){height:100%;padding-block:6px 0;min-height:0}
+.desk{display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);grid-template-rows:auto minmax(0,1fr);height:100%;column-gap:16px}
+.desk .bar{display:flex;align-items:center;gap:14px;background:#e1eee8;padding:10px 16px;border:1px solid #c5dcd1;border-radius:14px 14px 0 0}
+.desk .bar:nth-child(2){background:#deebf2;border-color:#c7dbe5}
+.bar a{font-size:13px;font-weight:600;max-width:28%}
+.chooser{flex:1;min-width:0}
+.chooser select{font-size:17px;font-weight:650;padding:6px;background:white;margin:3px 0 0}
+.desk .paper,.desk .sheet{overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;border:1px solid #d6e1db;border-top:0;background:white;border-radius:0 0 14px 14px;scroll-padding:14px}
+.desk .sheet{background:#f0f5f7;padding:16px}
+.desk article{border:0;box-shadow:none;padding:clamp(16px,1.7vw,34px)}
+.desk article h1{font-size:clamp(26px,2.45vw,44px)}
+.desk article>p{font-size:clamp(16px,1.18vw,19px)}
+.desk .sheet h1{display:none}
+.desk .sheet .gold{margin:7px 0}
+.desk .sheet section,.desk .matched{margin:10px 0;padding:14px}
+.desk .matched{background:#e1eee8;border:0}
+.matched b{margin-left:10px}
+.desk .grid{grid-template-columns:1fr}
+.desk .grid section p{margin:5px 0}
+.desk [aria-current=true],.desk .chosen{background:#d8eee3;box-shadow:inset 4px 0 #168464;border-radius:6px}
+.desk [aria-current=true]{padding-inline:9px}
+.desk .go[aria-current=true]{background:#06594a;box-shadow:0 0 0 3px #8bc9b9}
+.desk li.chosen{padding:6px 14px}
+.desk :is(.sheet,.paper):focus-visible{outline-offset:-2px}
+@media(min-width:1600px){.desk .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){
+ .desk{column-gap:8px}.desk .bar{padding:8px;gap:7px}.bar a{font-size:12px}
+ .chooser select{font-size:14px}
+ .desk .sheet{padding:8px}
+ .desk .sheet section,.desk .matched{padding:10px}
+ .desk .sheet label{flex-basis:124px}
+ .desk .sheet h2{font-size:18px}
+ .desk .slot{grid-template-columns:36px 1fr 14px}
+ .desk .slot b{grid-column:2;grid-row:2}
+ body:has(.desk) footer{font-size:11px}
+}

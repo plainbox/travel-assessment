@@ -49,3 +49,21 @@ const translateFn=fs.readFileSync('language.js','utf8').split('function translat
 vm.runInContext('function translate(root)'+translateFn+';language=2;translate(holder)',ctx)
 assert.equal(sampleHints.at(-1).placeholder,'')
 assert.match(sampleHints[0].placeholder,/butang/)
+ctx.wide={matches:true}
+main.querySelector=k=>k===".sheet"?{scrollTop:0}:null
+for(const slug of routes){
+ const html=go(slug)
+ assert.match(html,/class="desk"/)
+ assert.match(html,/class="paper"/)
+ assert.match(html,/class="sheet"/)
+ const links=[...html.split('class="sheet"')[0].matchAll(/href="#pair\/([a-z]+)\/(S\d+)"/g)]
+ for(const [,chapter,id] of links)assert.ok(go('pair/'+chapter+'/'+id).includes(id+' / Q01'))
+}
+for(let k=1;k<=36;k++){
+ const id='S'+String(k).padStart(2,'0')
+ assert.ok(go(id).includes(id+' / Q01'))
+}
+go('pair/finance/S20');assert.equal(fields[0].value,'demo')
+assert.ok(!go('read/finance/S20').includes('class="desk"'))
+assert.ok(go('focus/S20/finance').includes('class="solo"'))
+console.log('Widescreen navigation, linked worksheets and single-pane modes passed')

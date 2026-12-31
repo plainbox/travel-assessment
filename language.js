@@ -98,3 +98,9 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()})
 window.addEventListener('scroll',hideTip,{passive:true})
 window.addEventListener('resize',hideTip)
+
+// Numbered menu captions keep the same IDs in every language.
+for(const [id,title] of [...chapters.map((c,k)=>[String(k+1).padStart(2,'0'),c[1]]),...sessions.map(s=>[s.id,s.title])]){
+ add(...dict.get(title).map(t=>id+' · '+t))
+}
+document.addEventListener('scroll',hideTip,true)
