@@ -47,7 +47,7 @@ function render(){
  const draft=drafts.get(id)||new Map()
  if(i>=0){
   drafts.set(id,draft)
-  document.querySelector('nav a:last-child').href='#'+id
+  document.querySelector('nav a:last-of-type').href='#'+id
   for(const el of main.querySelectorAll('input,select,textarea')){
    if(draft.has(el.id))el.value=draft.get(el.id)
    el.oninput=()=>draft.set(el.id,el.value)
