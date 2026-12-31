@@ -102,7 +102,7 @@ function render(){
  window.scrollTo(0,0)
 }
 if(typeof matchMedia==='function'){
- var wide=matchMedia('(min-width: 901px)')
+ var wide=matchMedia('(min-width: 720px)')
  wide.addEventListener('change',()=>{const toc=main.querySelector('.toc');if(toc)toc.open=wide.matches})
 }
 window.addEventListener('hashchange',render)

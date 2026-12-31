@@ -100,9 +100,9 @@ li p{margin:0 0 4px}
 .solo{max-width:950px;margin:auto}
 footer{padding-block:28px}
 :focus-visible{outline:2px solid #45aa94;outline-offset:3px}
-@media(min-width:901px){.toc summary{pointer-events:none;list-style:none}.toc:not([open])>.links{display:block}}
+@media(min-width:720px){.toc summary{pointer-events:none;list-style:none}.toc:not([open])>.links{display:block}}
 @media(max-width:1100px){article .grid{grid-template-columns:1fr}.slot{grid-template-columns:38px 115px 1fr 12px}}
-@media(max-width:900px){
+@media(max-width:719px){
  .reading,.split{display:block}
  .toc,.context{position:static;max-height:none;overflow:visible;margin:0 0 12px;padding:10px;background:#e7f1eb}
  .toc summary{margin:0;padding:4px}
@@ -122,4 +122,17 @@ footer{padding-block:28px}
  .row label{flex-basis:125px}
  .sheet input,.sheet select,.sheet textarea{font-size:16px}
  .pager{font-size:14px}
+}
+@media(min-width:720px) and (max-width:960px){
+ .reading,.split{grid-template-columns: minmax(202px,30%) minmax(0,1fr);gap:15px}
+ .toc,.context{top:116px;max-height:calc(100dvh - 128px)}
+ .links a,.jump{gap:7px;padding:7px 6px;font-size:14px}
+ .context{padding:14px;font-size:14px}
+ .context h2{font-size:21px}
+ article{padding:18px}
+ .slot{grid-template-columns:36px 1fr 14px}
+ .slot b{grid-column:2;grid-row:2}
+ .sheet section{padding:12px}
+ .sheet label{flex-basis:145px}
+ .sheet h2{font-size:18px}
 }
