@@ -118,7 +118,7 @@ const sessions = [
     "id": "S07",
     "date": "2027-01-11",
     "title": "Create a holiday package",
-    "story": "A agency employee builds a three-day Langkawi holiday with flights, hotel, transfers and a guided excursion.",
+    "story": "An agency employee builds a three-day Langkawi holiday with flights, hotel, transfers and a guided excursion.",
     "goal": "Identify the product owner, itinerary and cost of each component.",
     "questions": [
       "Where does the employee start and who may create a package?",

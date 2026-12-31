@@ -4,7 +4,7 @@ const date=s=>new Date(s.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'num
 const week=i=>Math.floor(i/6)
 const link=s=>`<a class="slot" href="#${s.id}"><small>${s.id}</small><span>${date(s)}</span><b>${s.title}${s.id==='S30'?' · Reschedule':''}</b>→</a>`
 function proposal(){
- return `<small>MANAGEMENT PROPOSAL　 /　 DRAFT</small>
+ return `<small>Management proposal / Draft</small>
  <h1>Can another agent trace a paid booking?</h1>
  <p>A family buys a holiday through a partner. A relative pays by QR. Three tickets arrive for four travellers. Can a colleague identify the missing ticket, confirm the payment and tell the family what happens next?</p>
  <a class="go" href="#timeline">Explore the six weeks →</a>　<a href="#S20">Try a payment case</a>
@@ -19,15 +19,15 @@ function proposal(){
  <details><summary>Weekly reports and final decision</summary><p>Report observed steps, manual work, evidence gaps and follow-up roles each week. At close, present the system owners, permissions, reconciliation differences and recovery options. Decide which steps to retain, improve or prototype.</p>Compare a simulated booking replay only after documenting the current process. A simulation cannot verify a live transaction.</details>`
 }
 function timeline(){
- return `<small>PROVISIONAL　 /　 4 JAN – 13 FEB 2027</small><h1>Session timeline</h1><p>Monday–Saturday · 10–11 am Malaysia time. Open a session for its scenario, expected outcome and questions. Move 6 February and confirm other dates before booking.</p>`+
- weeks.map((w,i)=>`<section><small>WEEK 0${i+1}</small><h2>${w}</h2>${sessions.slice(i*6,i*6+6).map(link).join('')}</section>`).join('')
+ return `<small>Provisional / 4 Jan – 13 Feb 2027</small><h1>Session timeline</h1><p>Monday–Saturday · 10–11 am Malaysia time. Open a session for its scenario, expected outcome and questions. Move 6 February and confirm other dates before booking.</p>`+
+ weeks.map((w,i)=>`<section><small>Week 0${i+1}</small><h2>${w}</h2>${sessions.slice(i*6,i*6+6).map(link).join('')}</section>`).join('')
 }
 function field(key,label,type='text',hint=''){
- const control=Array.isArray(type)?`<select id="${key}">${type.map(v=>'<option>'+v+'</option>').join('')}</select>`:type==='notes'?`<textarea id="${key}" rows="2" placeholder="${hint}"></textarea>`:`<input id="${key}" type="${type}" placeholder="${hint}">`
+ const control=Array.isArray(type)?`<select id="${key}">${type.map(v=>'<option value="'+v+'">'+v+'</option>').join('')}</select>`:type==='notes'?`<textarea id="${key}" rows="2" placeholder="${hint}"></textarea>`:`<input id="${key}" type="${type}" placeholder="${hint}">`
  return '<label>'+label+control+'</label>'
 }
 function workbook(s,i){
- return `<small>WORKBOOK　 /　 WEEK ${week(i)+1}　 /　 ${s.id}</small>
+ return `<small>Workbook / Week ${week(i)+1}　 /　 ${s.id}</small>
  <h1>${s.title}</h1><div class="gold">Practice only · Use fictional details. Entries stay in this page until reload or close. No recording, submission or upload.</div>
  <p>${s.story}</p><p><b>Success</b> · ${s.goal}</p>
  <section><div class="row"><strong>Planned · ${date(s)} 2027 · 10–11 am MYT</strong><a href="#timeline">All sessions</a></div>
@@ -54,6 +54,7 @@ function render(){
   }
   if(draft.has('revised')||draft.has('reason'))main.querySelector('details').open=true
  }
+ if(typeof localize==="function")localize(main)
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',render)
