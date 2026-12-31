@@ -6,18 +6,18 @@ const link=s=>`<a class="slot" href="#${s.id}"><small>${s.id}</small><span>${dat
 function proposal(){
  return `<small>Management proposal / Draft</small>
  <h1>Can another agent trace a paid booking?</h1>
- <p>A family buys a holiday through a partner. A relative pays by QR. Three tickets arrive for four travellers. Can a colleague identify the missing ticket, confirm the payment and tell the family what happens next?</p>
- <a class="go" href="#timeline">Explore the six weeks →</a>　<a href="#S20">Try a payment case</a>
+ <p class="lead">A family buys a holiday through a partner. A relative pays by QR. Three tickets arrive for four travellers. Can a colleague identify the missing ticket, confirm the payment and tell the family what happens next?</p>
+ <div class="row"><a class="go" href="#S20">Try a payment case</a><a href="#timeline">Explore the six weeks →</a></div><p>${copy[2][0]}</p>
  <section><h2>Decision requested</h2>Approve 36 one-hour demonstrations. Assign an operations lead, a Finance reviewer and a custodian for any approved recordings. Agree on retention and who can review the evidence. No purchase or system change is requested.</section>
  <h2>Follow the booking</h2><div class="grid">${[
  ['01 · Offer','An employee builds a Langkawi package. Follow its costs, approval and the terms a partner can sell.','S07'],
  ['02 · Fulfilment','Trace the accepted offer to a PNR and check each passenger’s ticket and delivery separately.','S15'],
  ['03 · Settlement','Match the bank credit to the order. Check supplier payment independently and investigate any balance.','S23']
  ].map(([title,text,id])=>`<section><b>${title}</b><p>${text}</p><a href="#${id}">Open ${id} →</a></section>`).join('')}</div>
- <details open><summary>Observation only</summary><p>Send one written task before each call. An authorised operator controls the screen. The observer joins remotely without credentials, system access or remote control. Use fictional examples or blank screens. Never make live changes for a demonstration.</p>Confirm agreement before recording. Pause for private information or defer the task. Keep approved recordings in restricted company storage. An unavailable demonstration is an open question.</details>
- <details><summary>15 success criteria</summary><ol>${criteria.map(c=>'<li>'+c+'</li>').join('')}</ol></details>
- <details><summary>Weekly reports and final decision</summary><p>Report observed steps, manual work, evidence gaps and follow-up roles each week. At close, present the system owners, permissions, reconciliation differences and recovery options. Decide which steps to retain, improve or prototype.</p>Compare a simulated booking replay only after documenting the current process. A simulation cannot verify a live transaction.</details>`
+ `
 }
+const observation=`<p>Send one written task before each call. An authorised operator controls the screen. The observer joins remotely without credentials, system access or remote control. Use fictional examples or blank screens. Never make live changes for a demonstration.</p>Confirm agreement before recording. Pause for private information or defer the task. Keep approved recordings in restricted company storage. An unavailable demonstration is an open question.`
+const reporting=`<p>Report observed steps, manual work, evidence gaps and follow-up roles each week. At close, present the system owners, permissions, reconciliation differences and recovery options. Decide which steps to retain, improve or prototype.</p>Compare a simulated booking replay only after documenting the current process. A simulation cannot verify a live transaction.`
 function timeline(){
  return `<small>Provisional / 4 Jan – 13 Feb 2027</small><h1>Session timeline</h1><p>Monday–Saturday · 10–11 am Malaysia time. Open a session for its scenario, expected outcome and questions. Move 6 February and confirm other dates before booking.</p>`+
  weeks.map((w,i)=>`<section><small>Week 0${i+1}</small><h2>${w}</h2>${sessions.slice(i*6,i*6+6).map(link).join('')}</section>`).join('')
@@ -26,10 +26,10 @@ function field(key,label,type='text',hint=''){
  const control=Array.isArray(type)?`<select id="${key}">${type.map(v=>'<option value="'+v+'">'+v+'</option>').join('')}</select>`:type==='notes'?`<textarea id="${key}" rows="2" placeholder="${hint}"></textarea>`:`<input id="${key}" type="${type}" placeholder="${hint}">`
  return '<label>'+label+control+'</label>'
 }
-function workbook(s,i){
+function workbook(s,i,solo){
  return `<small>Workbook / Week ${week(i)+1}　 /　 ${s.id}</small>
  <h1>${s.title}</h1><div class="gold">Practice only · Use fictional details. Entries stay in this page until reload or close. No recording, submission or upload.</div>
- <p>${s.story}</p><p><b>Success</b> · ${s.goal}</p>
+ ${solo?story(s):''}
  <section><div class="row"><strong>Planned · ${date(s)} 2027 · 10–11 am MYT</strong><a href="#timeline">All sessions</a></div>
  <details ${i===29?'open':''}><summary>Change of schedule${i===29?' required':''}</summary><div class="row">${field('revised','Revised date','date')}${field('newTime','New start','time')}${field('reason','Reason')}${field('agreed','Agreed by role')}</div></details>
  <div class="row">${field('actual','Actual date','date')}${field('start','Start','time')}${field('end','End','time')}${field('role','Operator role')}${field('clip','Demo video ID','text','V01')}</div></section>
@@ -38,24 +38,72 @@ function workbook(s,i){
  <div class="row">${field('route'+n,'Where',['Unknown','Website','Outside website','Both','Unavailable','Not applicable'])}${field('basis'+n,'Evidence',['Pending','Seen','Explained only','Document checked','Deferred'])}${field('from'+n,'Video from','text','00:00:00')}${field('to'+n,'Video to','text','00:00:00')}</div>
  ${field('note'+n,'Steps and result','notes','Menu → button → example input → result. Include any manual step.')}</section>`).join('')}
  <section><h2>Session review</h2><div class="row">${field('rating','Outcome',['Insufficient evidence','Met','Partly met','Unmet','Not applicable'])}${field('owner','Follow-up role')}${field('due','Due','date')}</div>${field('next','Outstanding evidence or correction','notes')}</section>
- <div class="row"><strong><a href="#timeline">Back to timeline</a></strong>${i<35?`<a class="go" href="#${sessions[i+1].id}">Next session →</a>`:''}</div>`
+ <div class="row"><strong><a href="#timeline">Back to timeline</a></strong>${i<35?`<a class="go" href="#${solo?'focus/':''}${sessions[i+1].id}">Next session →</a>`:''}</div>`
+}
+const pad=n=>String(n).padStart(2,'0')
+const story=s=>`<p>${s.story}</p><p><b>Success</b> · ${s.goal}</p>`
+const paras=(...ids)=>ids.map(id=>'<p>'+copy[id][0]+'</p>').join('')
+const related=ids=>ids.length?`<h2>Related sessions</h2><section>${ids.map(n=>link(sessions[n-1])).join('')}</section>`:''
+const mapped=[15,2,2,3,3,13,1,1,4,4,9,3,1,5,5,7,9,7,6,6,7,6,8,12,10,9,11,11,3,14,15,13,13,11,13,15]
+function contents(current,active){
+ const entries=chapters.map(([slug,label],i)=>`<a href="#${slug}" ${slug===current?'aria-current="page"':''}><em>${pad(i+1)}</em><b>${label}</b></a>`).join('')
+ return `<details class="toc"><summary>Contents</summary><div class="links">${entries}<hr><a href="#${active||'S01'}"><em>↗</em><b>Open workbook</b></a></div></details>`
+}
+let lastWeek=0
+function cases(){
+ return paras(21)+weeks.map((w,j)=>`<details class="cases" ${j===lastWeek?'open':''}><summary><small>Week 0${j+1}</small>　<b>${w}</b></summary>
+ ${sessions.slice(6*j,6*j+6).map(s=>`<section><small>${s.id}</small><h2>${s.title}</h2>${story(s)}<a class="go" href="#${s.id}">Open ${s.id} →</a></section>`).join('')}</details>`).join('')
+}
+function chapter(j){
+ const [slug,title,ids]=chapters[j]
+ const body={
+  proposal:proposal,background:()=>paras(4,5,6),purpose:()=>paras(8,9,10),systems:()=>paras(12,13,14),
+  method:()=>observation+paras(15),roles:()=>paras(17,18,19),scenarios:cases,
+  criteria:()=>paras(22,23)+'<ol>'+criteria.map((c,k)=>`<li><p>${c}</p>${mapped.map((x,i)=>x===k+1?`<a class="ref" href="#${sessions[i].id}">${sessions[i].id}</a>`:'').join('')}</li>`).join('')+'</ol>',
+  finance:()=>paras(25,26,27,28,29),continuity:()=>paras(31,32,33),
+  prototype:()=>paras(35,36,37)+'<div class="row"><a href="https://maaishaerp.habitatmalaysia.org/#/command" target="_blank" rel="noopener">Booking replay</a> ↗ <a href="https://maaishaerp.habitatmalaysia.org/#/travel/calendar" target="_blank" rel="noopener">Travel calendar</a> ↗</div>',
+  timeline,deliverables:()=>reporting+paras(41),approval:()=>paras(43,44,45)
+ }[slug]()
+ const pager=`<div class="pager">${[j-1,j+1].map(k=>chapters[k]?`<a href="#${chapters[k][0]}"><small>${k<j?'Previous':'Next'}</small><b>${chapters[k][1]}</b></a>`:'<div></div>').join('')}</div>`
+ return `<div class="reading">${contents(slug)}<article><div class="folio"><small>Proposal</small><em>${pad(j+1)} / 14</em></div>${j===0||slug==='timeline'?'':'<h1>'+title+'</h1>'}${body}${slug==='proposal'?'':related(ids)}${pager}</article></div>`
+}
+function workspace(s,i,solo){
+ const w=week(i),subject=chapters[[3,5,5,5,5,3,6,6,5,6,6,6,6,6,6,6,6,6,8,8,8,8,8,8,8,9,9,9,5,9,9,3,10,8,4,13][i]][0]
+ const context=`<div class="context"><small>Session guide</small><h2>${s.title}</h2>${story(s)}
+ <h3>Why this matters</h3><p>${criteria[mapped[i]-1]}</p><a href="#${subject}">${chapters.find(c=>c[0]===subject)[1]}</a>
+ <h3>${weeks[w]}</h3>${sessions.slice(w*6,w*6+6).map(x=>`<a class="jump" href="#${x.id}" ${x===s?'aria-current="page"':''}><em>${x.id}</em><b>${x.title}</b></a>`).join('')}</div>`
+ return `<div class="tools"><a href="#${subject}">Proposal</a><a href="#scenarios">All scenarios</a><a href="#timeline">Timeline</a><a href="#${solo?'':'focus/'}${s.id}">${solo?'Show guide':'Workbook only'}</a></div><div class="${solo?'solo':'split'}">${solo?'':context}<div class="sheet">${workbook(s,i,solo)}</div></div>`
 }
 function render(){
- const id=location.hash.slice(1)
+ const route=location.hash.slice(1),solo=route.startsWith('focus/'),id=solo?route.slice(6):route
  const i=sessions.findIndex(s=>s.id===id)
- main.innerHTML=i>=0?workbook(sessions[i],i):id==='timeline'?timeline():proposal()
+ const j=Math.max(0,chapters.findIndex(c=>c[0]===id))
+ main.innerHTML=i>=0?workspace(sessions[i],i,solo):chapter(j)
  const draft=drafts.get(id)||new Map()
  if(i>=0){
+  lastWeek=week(i)
   drafts.set(id,draft)
   document.querySelector('nav a:last-of-type').href='#'+id
   for(const el of main.querySelectorAll('input,select,textarea')){
    if(draft.has(el.id))el.value=draft.get(el.id)
    el.oninput=()=>draft.set(el.id,el.value)
   }
-  if(draft.has('revised')||draft.has('reason'))main.querySelector('details').open=true
+  if(['revised','newTime','agreed','reason'].some(k=>draft.has(k)))main.querySelector('details').open=true
  }
- if(typeof localize==="function")localize(main)
+ if(typeof localize==="function"){
+  const toc=main.querySelector('.toc')
+  if(toc){
+   toc.open=wide.matches
+   toc.querySelector('a:last-child').href=document.querySelector('nav a:last-of-type').getAttribute('href')
+  }
+  document.querySelectorAll('nav a').forEach((a,k)=>a.classList.toggle('active',k===(i>=0?2:id==='timeline'?1:0)))
+  localize(main)
+ }
  window.scrollTo(0,0)
+}
+if(typeof matchMedia==='function'){
+ var wide=matchMedia('(min-width: 901px)')
+ wide.addEventListener('change',()=>{const toc=main.querySelector('.toc');if(toc)toc.open=wide.matches})
 }
 window.addEventListener('hashchange',render)
 render()

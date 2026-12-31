@@ -53,3 +53,73 @@ span[data-source]:is(:hover,:focus-visible){text-decoration:underline dotted;tex
 .slot{grid-template-columns:44px 145px 1fr 20px}
 @media(max-width:850px){nav{gap:4px;padding:8px 3%}nav strong{width:auto}#languages{margin:auto}nav a{font-size:13px}#languages button{padding:5px 9px}}
 @media(max-width:600px){nav{justify-content:space-between}nav a{padding:3px}#languages{margin:0;order:-1;width:100%;justify-content:center}nav strong{display:none}.slot{grid-template-columns:40px 1fr 16px}.slot b{grid-row:2;grid-column:2}}
+
+/* Document reader */
+nav,main,aside,footer{max-width:1300px;margin-inline:auto;padding-inline:3vw}
+main{padding-top:14px}
+nav a.active{border-bottom:2px solid #ace1cb}
+.reading,.split{display:grid;grid-template-columns:clamp(255px,24vw,314px) minmax(0,1fr);gap:clamp(20px,3vw,46px);align-items:start}
+.toc,.context{position:sticky;top:100px;max-height:calc(100dvh - 118px);overflow:auto;margin:0;background:transparent;border:none;box-shadow:none;padding:0 8px 8px 0;scrollbar-width:thin}
+.toc summary{font-size:13px;color:#55746c;text-transform:uppercase;letter-spacing:.06em;margin:10px 0;padding:0 12px}
+.links a,.jump{display:flex;align-items:baseline;gap:14px;padding:8px 12px;border-radius:8px;font-size:15px;line-height:1.35;text-decoration:none;color:#35534d}
+.links b,.jump b{font-weight:500}
+em{font:normal 13px ui-monospace,monospace;color:#55746c}
+.links a:hover,.jump:hover,.ref:hover{background:#dfede7}
+a[aria-current=page]{background:#d9ece4;color:#064f41}
+a[aria-current=page] b{font-weight:700}
+hr{border:0;border-top:1px solid #ceddd6}
+article{background:white;border:1px solid #dce5de;border-radius:16px;padding:clamp(22px,3.3vw,56px);box-shadow:0 3px 12px #14383208}
+article>p,.lead{font-size:18px;line-height:1.7}
+.folio,.pager,.tools{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.folio{border-bottom:1px solid #dfebe5;padding-bottom:14px;margin-bottom:20px}
+article h1{font-size:clamp(32px,3.3vw,48px)}
+article>section,.cases section{background:#f4f8f5;box-shadow:none}
+article .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid section{padding:15px;margin:0}
+.grid p{font-size:15px}
+article h2{margin-top:22px}
+article section h2{margin-top:0}
+.pager{border-top:1px solid #dce5de;margin-top:32px;padding-top:20px}
+.pager a{text-decoration:none}
+.pager b{display:block}
+.pager a:last-child{text-align:right}
+.pager a:hover b{text-decoration:underline}
+.ref{display:inline-block;padding:3px 9px;background:#f0f6f3;border-radius:5px;font:14px monospace;margin-right:6px}
+li p{margin:0 0 4px}
+.cases summary small{display:block}
+.tools{margin-bottom:16px;font-size:14px;justify-content:flex-start;flex-wrap:wrap}
+.tools a:last-child{margin-left:auto;background:#d9ece4;padding:6px 12px;border-radius:8px;text-decoration:none}
+.split{grid-template-columns:minmax(280px,34%) minmax(0,1fr)}
+.context{background:#e7f1eb;padding:24px;border-radius:14px;top:104px;font-size:15px}
+.context h2{font-size:26px;line-height:1.25}
+.context h3{border-top:1px solid #c2d6cd;padding-top:14px;font-size:16px;margin:18px 0 8px}
+.context .jump{padding:7px}
+.sheet{min-width:0}
+.sheet h1{font-size:32px;margin:6px 0 14px}
+.sheet .gold{font-size:13px;padding:9px 14px}
+.solo{max-width:950px;margin:auto}
+footer{padding-block:28px}
+:focus-visible{outline:2px solid #45aa94;outline-offset:3px}
+@media(min-width:901px){.toc summary{pointer-events:none;list-style:none}.toc:not([open])>.links{display:block}}
+@media(max-width:1100px){article .grid{grid-template-columns:1fr}.slot{grid-template-columns:38px 115px 1fr 12px}}
+@media(max-width:900px){
+ .reading,.split{display:block}
+ .toc,.context{position:static;max-height:none;overflow:visible;margin:0 0 12px;padding:10px;background:#e7f1eb}
+ .toc summary{margin:0;padding:4px}
+ .context{padding:16px}
+ .context .jump,.context h3:last-of-type{display:none}
+ .context p{margin:5px 0 10px}
+ .tools{gap:9px}
+ .tools a:last-child{margin-left:0}
+}
+@media(max-width:600px){
+ article{padding:16px}article>p{font-size:16px}
+ .slot{grid-template-columns:40px 1fr 16px}
+ .slot b{grid-column:2;grid-row:2}
+ .slot span{grid-column:auto;grid-row:auto}
+ header{position:static}
+ .sheet h1{font-size:26px}
+ .row label{flex-basis:125px}
+ .sheet input,.sheet select,.sheet textarea{font-size:16px}
+ .pager{font-size:14px}
+}

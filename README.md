@@ -11,3 +11,11 @@ The public workbook is a demonstration. Reloading or closing clears the practice
 ## Revisions
 
 Hostinger deploys main automatically. [View revision history](https://github.com/plainbox/travel-assessment/commits/main/). Keep session IDs stable when changing plan.js. Match each revised English sentence in phrases.js with Bangla and Malay. Run node test.cjs before publishing. Open index.html to preview locally without a build.
+
+## Reading and working
+
+Use the contents panel or Previous and Next to read the 14 chapters. On phones, expand Contents. [Browse every scenario](https://assessment.habitatmalaysia.org/#scenarios) or [check the financial review](https://assessment.habitatmalaysia.org/#finance). Share a chapter by copying its address.
+
+Opening a session shows the case and workbook together. On small screens the guide appears above the form. [Workbook only](https://assessment.habitatmalaysia.org/#focus/S20) shares the same temporary entries. Show guide restores the explanation. The top Workbook link returns to the last session opened in this tab.
+
+The chapter sequence and translations are in manual.js. Session titles, examples and goals are shared with the timeline and forms.
