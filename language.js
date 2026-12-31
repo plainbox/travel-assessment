@@ -65,7 +65,7 @@ function translate(root){
   if(!dict.has(key))console.warn('Missing phrase',key)
   el.textContent=dict.get(key)?.[language]||key
  }
- for(const el of root.querySelectorAll('[data-hint]'))el.placeholder=dict.get(el.dataset.hint)[language]
+ for(const el of root.querySelectorAll('[data-hint]'))el.placeholder=dict.get(el.dataset.hint)?.[language]??el.dataset.hint
 }
 for(const selector of ['nav','aside','footer'])localize(document.querySelector(selector))
 const buttons=document.querySelectorAll('#languages button')
