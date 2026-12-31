@@ -1,0 +1,109 @@
+{
+  "audit_label": "Fictional Practice Demonstration",
+  "is_fictional": true,
+  "sessions": [
+    {
+      "id": "S20",
+      "actual_date": "2027-01-26",
+      "start_time": "10:00",
+      "end_time": "10:55",
+      "operator_role": "Finance Officer (Fictional)",
+      "demo_video_id": "V20-DEMO",
+      "schedule_change": null,
+      "observations": [
+        {
+          "question_index": 1,
+          "route": "Outside website",
+          "basis": "Seen",
+          "video_from": "00:01:20",
+          "video_to": "00:04:05",
+          "steps_and_result": "Shared printed counter QR shown; not unique per booking."
+        },
+        {
+          "question_index": 2,
+          "route": "Outside website",
+          "basis": "Explained only",
+          "video_from": "00:04:10",
+          "video_to": "00:06:00",
+          "steps_and_result": "Payer may enter a free-text reference; optional on some banking apps."
+        },
+        {
+          "question_index": 3,
+          "route": "Outside website",
+          "basis": "Document checked",
+          "video_from": "00:06:15",
+          "video_to": "00:11:30",
+          "steps_and_result": "Finance opens bank statement PDF independently of customer WhatsApp screenshot."
+        },
+        {
+          "question_index": 4,
+          "route": "Outside website",
+          "basis": "Seen",
+          "video_from": "00:11:45",
+          "video_to": "00:16:20",
+          "steps_and_result": "Two fictional RM1,500 credits checked by timestamp and sender name; ambiguous second credit left open."
+        },
+        {
+          "question_index": 5,
+          "route": "Both",
+          "basis": "Seen",
+          "video_from": "00:16:30",
+          "video_to": "00:21:00",
+          "steps_and_result": "Finance marks order paid manually in spreadsheet and updates website status."
+        },
+        {
+          "question_index": 6,
+          "route": "Outside website",
+          "basis": "Explained only",
+          "video_from": "00:21:10",
+          "video_to": "00:24:00",
+          "steps_and_result": "Manual spreadsheet highlight prevents reuse; no automated duplicate-credit block shown."
+        },
+        {
+          "question_index": 7,
+          "route": "Outside website",
+          "basis": "Deferred",
+          "video_from": "",
+          "video_to": "",
+          "steps_and_result": "Unallocated credit suspense list to be checked during S24 Daily closing."
+        }
+      ],
+      "rating": "Partly met",
+      "follow_up_role": "Finance Reviewer",
+      "due_date": "2027-02-02",
+      "outstanding_notes": "Verify suspense register for unidentified bank credits during S24.",
+      "corrections": [
+        {
+          "question_index": 3,
+          "recorded_at": "2027-01-27T09:15:00+08:00",
+          "reviewer_role": "Second Reviewer (Fictional)",
+          "note": "Confirmed bank portal timestamp was checked in addition to statement PDF; original observation retained unchanged."
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "actual_date": "2027-02-06",
+      "start_time": "10:00",
+      "end_time": "10:45",
+      "operator_role": "Operations Lead (Fictional)",
+      "demo_video_id": "",
+      "schedule_change": null,
+      "observations": [
+        {
+          "question_index": 1,
+          "route": "Outside website",
+          "basis": "Explained only",
+          "video_from": "",
+          "video_to": "",
+          "steps_and_result": "Discussion-only walkthrough of escalation contact; live site untouched."
+        }
+      ],
+      "rating": "Insufficient evidence",
+      "follow_up_role": "Operations Lead",
+      "due_date": "2027-02-12",
+      "outstanding_notes": "Reschedule off 6 February and request last verified backup restore record.",
+      "corrections": []
+    }
+  ]
+}

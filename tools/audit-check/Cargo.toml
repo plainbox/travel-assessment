@@ -1,0 +1,9 @@
+[package]
+name = "audit-check"
+version = "0.1.0"
+edition = "2021"
+description = "Offline evidence validator and weekly findings compiler for travel-assessment"
+
+# Zero external dependencies: compiles and tests completely offline,
+# matching the zero-dependency, zero-network philosophy of travel-assessment.
+[dependencies]
