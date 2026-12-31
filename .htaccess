@@ -1,0 +1,31 @@
+# Hostinger (LiteSpeed / Apache 2.4) access controls for travel-assessment.
+# Serves only the public static site (index.html, *.js, style.css) and blocks
+# internal documentation, tooling, tests, and hidden repository metadata.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block internal directories (docs/, tools/)
+    RewriteRule (^|/)(docs|tools)(/|$) - [R=404,L,NC]
+
+    # Block hidden dotfiles and dot-directories (.git/, .htaccess, .gitignore, etc.)
+    # while allowing .well-known/ for Hostinger / Let's Encrypt SSL verification.
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+
+    # Block Markdown documentation and CommonJS test scripts
+    RewriteRule \.(md|cjs)$ - [R=404,L,NC]
+</IfModule>
+
+# Defense-in-depth fallback if mod_rewrite is unavailable
+<FilesMatch "(?i)(\.(md|cjs)$|^\.)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
